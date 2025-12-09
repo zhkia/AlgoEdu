@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudocode - AlgoEdu</title>
+    <link rel="icon" href="../assets/images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/darkmode.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html"><img src="../assets/images/logo.png" alt="Logo"> AlgoEdu</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="pseudocode.html" class="active">Pseudocode</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <!-- Tinanggal na ang Logout Button -->
+                <li><button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <div class="search-container">
+        <div class="search-icon-box"><i class="fas fa-search"></i></div>
+        <input type="text" id="searchInput" placeholder="Search pseudocode...">
+    </div>
+
+    <main class="container">
+        <h1 style="text-align:center; margin-bottom:40px;">Pseudocode Library</h1>
+        <div class="grid">
+            
+            <!-- 1. Linear Search -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>1. Linear Search</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC LinearSearch(A, target):
+    FOR i = 0 TO LENGTH(A) - 1:
+        IF A[i] == target:
+            RETURN i
+    RETURN -1</code></pre>
+                </div>
+            </div>
+
+            <!-- 2. Binary Search -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>2. Binary Search</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC BinarySearch(A, target):
+    low = 0
+    high = LENGTH(A) - 1
+    WHILE low &lt;= high:
+        mid = FLOOR((low + high) / 2)
+        IF A[mid] == target:
+            RETURN mid
+        ELSE IF A[mid] &lt; target:
+            low = mid + 1
+        ELSE:
+            high = mid - 1
+    RETURN -1</code></pre>
+                </div>
+            </div>
+
+            <!-- 3. Bubble Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>3. Bubble Sort</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC BubbleSort(A):
+    n = LENGTH(A)
+    REPEAT n - 1 times:
+        swapped = FALSE
+        FOR i = 0 TO n - 2:
+            IF A[i] &gt; A[i+1]:
+                SWAP(A[i], A[i+1])
+                swapped = TRUE
+        IF swapped == FALSE BREAK</code></pre>
+                </div>
+            </div>
+
+            <!-- 4. Selection Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>4. Selection Sort</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC SelectionSort(A):
+    n = LENGTH(A)
+    FOR i = 0 TO n - 2:
+        minIndex = i
+        FOR j = i + 1 TO n - 1:
+            IF A[j] &lt; A[minIndex]:
+                minIndex = j
+        SWAP(A[i], A[minIndex])</code></pre>
+                </div>
+            </div>
+
+            <!-- 5. Insertion Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>5. Insertion Sort</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC InsertionSort(A):
+    n = LENGTH(A)
+    FOR i = 1 TO n - 1:
+        key = A[i]
+        j = i - 1
+        WHILE j &gt;= 0 AND A[j] &gt; key:
+            A[j+1] = A[j]
+            j = j - 1
+        A[j+1] = key</code></pre>
+                </div>
+            </div>
+
+            <!-- 6. Merge Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>6. Merge Sort</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC MergeSort(arr):
+    IF LENGTH(arr) &lt; 2 RETURN arr
+    mid = LENGTH(arr) / 2
+    L = MergeSort(arr[0...mid-1])
+    R = MergeSort(arr[mid...end])
+    RETURN Merge(L, R)</code></pre>
+                </div>
+            </div>
+
+            <!-- 7. Quick Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>7. Quick Sort</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC QuickSort(arr, low, high):
+    IF low &lt; high:
+        pivotIndex = Partition(arr, low, high)
+        QuickSort(arr, low, pivotIndex - 1)
+        QuickSort(arr, pivotIndex + 1, high)</code></pre>
+                </div>
+            </div>
+
+            <!-- 8. Fibonacci Sequence -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>8. Fibonacci Sequence</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC Fib(n):
+    IF n &lt;= 1 RETURN n
+    RETURN Fib(n-1) + Fib(n-2)</code></pre>
+                </div>
+            </div>
+
+            <!-- 9. Factorial Calculation -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>9. Factorial Calculation</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC Factorial(n):
+    IF n == 0 RETURN 1
+    RETURN n * Factorial(n-1)</code></pre>
+                </div>
+            </div>
+
+            <!-- 10. GCD (Euclidean) -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>10. GCD (Euclidean)</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC GCD(a, b):
+    IF b == 0 RETURN a
+    RETURN GCD(b, a MOD b)</code></pre>
+                </div>
+            </div>
+
+            <!-- 11. LCM -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>11. LCM</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC LCM(a, b):
+    RETURN (a * b) / GCD(a, b)</code></pre>
+                </div>
+            </div>
+
+            <!-- 12. Palindrome Check -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>12. Palindrome Check</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC IsPalindrome(str):
+    reversedStr = REVERSE(str)
+    IF str == reversedStr RETURN TRUE
+    RETURN FALSE</code></pre>
+                </div>
+            </div>
+
+            <!-- 13. String Reversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>13. String Reversal</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC ReverseString(str):
+    n = LENGTH(str)
+    FOR i = 0 TO FLOOR(n/2) - 1:
+        SWAP(str[i], str[n - 1 - i])</code></pre>
+                </div>
+            </div>
+
+            <!-- 14. Prime Number Check -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>14. Prime Number Check</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC IsPrime(n):
+    IF n &lt;= 1 RETURN FALSE
+    FOR i = 2 TO SQRT(n):
+        IF n MOD i == 0 RETURN FALSE
+    RETURN TRUE</code></pre>
+                </div>
+            </div>
+
+            <!-- 15. Tower of Hanoi -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>15. Tower of Hanoi</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC Hanoi(n, from, to, aux):
+    IF n == 0 RETURN
+    Hanoi(n-1, from, aux, to)
+    PRINT 'Move disk ' + n + ' from ' + from + ' to ' + to
+    Hanoi(n-1, aux, to, from)</code></pre>
+                </div>
+            </div>
+
+            <!-- 16. DFS (Depth First) -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>16. DFS (Depth First)</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC DFS(graph, startNode):
+    visited[startNode] = TRUE
+    PRINT startNode
+    FOR EACH neighbor OF startNode:
+        IF neighbor NOT visited:
+            DFS(graph, neighbor)</code></pre>
+                </div>
+            </div>
+
+            <!-- 17. BFS (Breadth First) -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>17. BFS (Breadth First)</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC BFS(graph, startNode):
+    Q.ENQUEUE(startNode)
+    visited[startNode] = TRUE
+    WHILE Q is NOT empty:
+        u = Q.DEQUEUE()
+        PRINT u
+        FOR EACH neighbor v OF u:
+            IF v NOT visited:
+                visited[v] = TRUE
+                Q.ENQUEUE(v)</code></pre>
+                </div>
+            </div>
+
+            <!-- 18. Queue Implementation -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>18. Queue Implementation</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC ENQUEUE(x):
+    IF rear == MAX Error
+    ELSE IF front == -1 front = 0
+    Q[++rear] = x
+
+FUNC DEQUEUE():
+    IF front == -1 Error
+    RETURN Q[front++]</code></pre>
+                </div>
+            </div>
+
+            <!-- 19. Stack Implementation -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>19. Stack Implementation</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC PUSH(x):
+    IF top == MAX Error
+    S[++top] = x
+
+FUNC POP():
+    IF top == -1 Error
+    RETURN S[top--]</code></pre>
+                </div>
+            </div>
+
+            <!-- 20. Binary Tree Traversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>20. Binary Tree Traversal</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC INORDER(node):
+    IF node IS NULL RETURN
+    INORDER(node.left)
+    PRINT node.data
+    INORDER(node.right)</code></pre>
+                </div>
+            </div>
+
+            <!-- 21. Topological Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>21. Topological Sort</h3>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-javascript">FUNC TopoSort(graph):
+    stack S
+    FOR EACH vertex v IN graph:
+        IF v NOT visited DFS_Visit(v, S)
+    RETURN S
+
+FUNC DFS_Visit(v, S):
+    v.visited = TRUE
+    FOR EACH neighbor u OF v:
+        IF u NOT visited DFS_Visit(u, S)
+    S.PUSH(v)</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4>AlgoEdu</h4><p>Bridging the gap between ideas and code.</p></div>
+            <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="algorithms.html">Algorithms</a></li><li><a href="pseudocode.html">Pseudocode</a></li><li><a href="data-structures.html">Data Structures</a></li></ul></div>
+            <div class="footer-section"><h4>Connect</h4><ul><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 AlgoEdu.</p></div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures - AlgoEdu</title>
+    <link rel="icon" href="../assets/images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/darkmode.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html"><img src="../assets/images/logo.png" alt="Logo"> AlgoEdu</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="pseudocode.html">Pseudocode</a></li>
+                <li><a href="data-structures.html" class="active">Data Structures</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <!-- Tinanggal na ang Logout Button -->
+                <li><button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <div class="search-container">
+        <div class="search-icon-box"><i class="fas fa-search"></i></div>
+        <input type="text" id="searchInput" placeholder="Search data structures...">
+    </div>
+
+    <main class="container">
+        <h1 style="text-align:center; margin-bottom:40px;">Data Structures</h1>
+        <div class="grid">
+            
+            <!-- 1. Array Declaration & Traversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>1. Array Declaration & Traversal</h3>
+                <p>Basic declaration and traversal of elements.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int arr[5] = {1, 2, 3, 4, 5};
+    cout &lt;&lt; "Elements: ";
+    for(int i = 0; i &lt; 5; i++) {
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    }
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 2. Array Insertion -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>2. Array Insertion</h3>
+                <p>Inserting an element at a specific index.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void insertElement(int arr[], int& n, int element, int position) {
+    if (position &gt; n || position &lt; 0) return;
+    for (int i = n; i &gt; position; i--) {
+        arr[i] = arr[i - 1];
+    }
+    arr[position] = element;
+    n++;
+}
+
+int main() {
+    int arr[10] = {10, 20, 40}; int n = 3;
+    insertElement(arr, n, 30, 2);
+    cout &lt;&lt; "New Array (30 inserted): ";
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 3. Array Deletion -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>3. Array Deletion</h3>
+                <p>Deleting an element and shifting others.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void deleteElement(int arr[], int& n, int position) {
+    if (position &gt;= n || position &lt; 0) return;
+    for (int i = position; i &lt; n - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+    n--;
+}
+
+int main() {
+    int arr[10] = {10, 20, 30, 40}; int n = 4;
+    deleteElement(arr, n, 0); // Delete 10
+    cout &lt;&lt; "New Array (10 deleted): ";
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 4. Stack using Array -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>4. Stack using Array</h3>
+                <p>LIFO Implementation using custom Array Class.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+#define SIZE 5
+
+class Stack {
+    int arr[SIZE], top;
+public:
+    Stack() { top = -1; }
+    void push(int x) {
+        if(top == SIZE-1) cout &lt;&lt; "Overflow\n";
+        else arr[++top] = x;
+    }
+    int pop() {
+        if(top == -1) { cout &lt;&lt; "Underflow\n"; return -1; }
+        return arr[top--];
+    }
+};
+
+int main() {
+    Stack s; s.push(10); s.push(20);
+    cout &lt;&lt; "Popped: " &lt;&lt; s.pop() &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 5. Infix to Postfix -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>5. Infix to Postfix</h3>
+                <p>Converting expressions using Stack algorithm (FIXED).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+
+using namespace std;
+
+int precedence(char c) { 
+    if (c == '^') return 3;
+    if (c == '*' || c == '/') return 2;
+    if (c == '+' || c == '-') return 1;
+    return -1;
+}
+
+string infixToPostfix(string s) {
+    stack&lt;char&gt; st;
+    string result = "";
+    for (char c : s) {
+        if (isalnum(c)) result += c;
+        else if (c == '(') st.push(c);
+        else if (c == ')') {
+            while (!st.empty() && st.top() != '(') {
+                result += st.top(); st.pop();
+            }
+            if (!st.empty()) st.pop(); 
+        }
+        else {
+            while (!st.empty() && precedence(c) &lt;= precedence(st.top())){
+                result += st.top(); st.pop();
+            }
+            st.push(c);
+        }
+    }
+    while (!st.empty()) { result += st.top(); st.pop(); }
+    return result;
+}
+
+int main() {
+    string infix = "a+b*(c-d)";
+    cout &lt;&lt; "Postfix: " &lt;&lt; infixToPostfix(infix) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 6. Prefix Evaluation -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>6. Prefix Evaluation</h3>
+                <p>Evaluating a prefix expression using Stack (FIXED).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+bool isOperator(char c) { return (c == '+' || c == '-' || c == '*' || c == '/'); }
+
+int evaluatePrefix(string expr) {
+    stack&lt;int&gt; s;
+    for(int i=expr.size()-1;i&gt;=0;i--){
+        char c = expr[i];
+        if(isdigit(c)) s.push(c - '0');
+        else if (isOperator(c)) {
+            int a=s.top(); s.pop();
+            int b=s.top(); s.pop();
+            switch(c){
+                case '+': s.push(a+b); break;
+                case '-': s.push(a-b); break; 
+                case '*': s.push(a*b); break;
+                case '/': s.push(a/b); break;
+            }
+        }
+    }
+    return s.top();
+}
+
+int main() {
+    string prefix_exp = "*+234"; 
+    cout &lt;&lt; "Result of *+234: " &lt;&lt; evaluatePrefix(prefix_exp) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 7. Simple Queue -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>7. Simple Queue</h3>
+                <p>FIFO Implementation using Array functions.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+#define SIZE 5
+int queue_arr[SIZE], front=-1, rear=-1;
+
+void enqueue(int x){
+    if(rear==SIZE-1) { cout&lt;&lt;"Queue Full\n"; return; }
+    if(front==-1) front=0;
+    queue_arr[++rear]=x;
+}
+
+void dequeue(){
+    if(front==-1) { cout&lt;&lt;"Queue Empty\n"; return; }
+    cout&lt;&lt;"Dequeued: "&lt;&lt;queue_arr[front++] &lt;&lt;"\n";
+    if(front&gt;rear) front=rear=-1;
+}
+
+int main() {
+    enqueue(10); enqueue(20); dequeue();
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 8. Circular Queue -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>8. Circular Queue</h3>
+                <p>Efficient Queue utilizing space (Array).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+#define SIZE 5
+int cQueue[SIZE], front = -1, rear = -1;
+
+void enQueue(int value) {
+    if ((front == 0 && rear == SIZE - 1) || (front == rear + 1)) { cout &lt;&lt; "Queue is Full"; return; }
+    if (front == -1) front = 0;
+    rear = (rear + 1) % SIZE;
+    cQueue[rear] = value;
+}
+
+void deQueue() { 
+    if (front == -1) { cout &lt;&lt; "Queue is Empty"; return; }
+    cout &lt;&lt; "Deleted: " &lt;&lt; cQueue[front];
+    if (front == rear) front = rear = -1;
+    else front = (front + 1) % SIZE;
+}
+
+int main() { enQueue(1); deQueue(); return 0; }</code></pre>
+                </div>
+            </div>
+
+            <!-- 9. Priority Queue -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>9. Priority Queue</h3>
+                <p>Queue based on priority (STL).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+int main(){
+    priority_queue&lt;int&gt; pq;
+    pq.push(10); pq.push(5); pq.push(20);
+    cout&lt;&lt;"Highest first: ";
+    while(!pq.empty()){
+        cout&lt;&lt;pq.top()&lt;&lt;" "; pq.pop();
+    }
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 10. Binary Tree Node -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>10. Binary Tree Node</h3>
+                <p>Struct definition for a Tree Node.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val){ data=val; left=right=NULL; }
+};</code></pre>
+                </div>
+            </div>
+
+            <!-- 11. Inorder Traversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>11. Inorder Traversal</h3>
+                <p>Left -&gt; Root -&gt; Right (Recursive).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">struct Node { int data; Node* left; Node* right; Node(int val){ data=val; left=right=NULL; }};
+void inorder(Node* root){
+    if(root){
+        inorder(root-&gt;left);
+        cout&lt;&lt;root-&gt;data&lt;&lt;" ";
+        inorder(root-&gt;right);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 12. Preorder Traversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>12. Preorder Traversal</h3>
+                <p>Root -&gt; Left -&gt; Right (Recursive).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">struct Node { int data; Node* left; Node* right; Node(int val){ data=val; left=right=NULL; }};
+void preorder(Node* root){
+    if(root){
+        cout&lt;&lt;root-&gt;data&lt;&lt;" ";
+        preorder(root-&gt;left);
+        preorder(root-&gt;right);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 13. Postorder Traversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>13. Postorder Traversal</h3>
+                <p>Left -&gt; Right -&gt; Root (Recursive).</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">struct Node { int data; Node* left; Node* right; Node(int val){ data=val; left=right=NULL; }};
+void postorder(Node* root){
+    if(root){
+        postorder(root-&gt;left);
+        postorder(root-&gt;right);
+        cout&lt;&lt;root-&gt;data&lt;&lt;" ";
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 14. Insert Node (BST) -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>14. Insert Node (BST)</h3>
+                <p>Recursive insertion logic for a BST.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">struct Node { int data; Node* left; Node* right; Node(int val){ data=val; left=right=NULL; }};
+Node* insertNode(Node* root, int data) {
+    if (root == nullptr) { return new Node(data); }
+    if (data &lt; root-&gt;data) {
+        root-&gt;left = insertNode(root-&gt;left, data);
+    } else if (data &gt; root-&gt;data) {
+        root-&gt;right = insertNode(root-&gt;right, data);
+    }
+    return root;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 15. Full Tree Demo -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>15. Full Tree Demo</h3>
+                <p>Putting Node, Insert, and Traversal together.</p>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+struct Node { int data; Node* left; Node* right; Node(int val){ data=val; left=right=NULL; }};
+
+Node* insertNode(Node* root, int data) { /* logic */ return root; }
+void inorder(Node* root) { /* logic */ }
+void preorder(Node* root) { /* logic */ }
+void postorder(Node* root) { /* logic */ }
+
+int main(){
+    Node* root=nullptr;
+    root = insertNode(root, 50); insertNode(root, 30); insertNode(root, 70);
+
+    cout&lt;&lt;"Inorder: "; inorder(root); cout&lt;&lt;"\n";
+    return 0;
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4>AlgoEdu</h4><p>Bridging the gap between ideas and code.</p></div>
+            <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="algorithms.html">Algorithms</a></li><li><a href="pseudocode.html">Pseudocode</a></li><li><a href="data-structures.html">Data Structures</a></li></ul></div>
+            <div class="footer-section"><h4>Connect</h4><ul><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 AlgoEdu.</p></div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>

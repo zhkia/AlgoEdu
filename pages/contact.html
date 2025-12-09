@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - AlgoEdu</title>
+    <link rel="icon" href="../assets/images/logo.png" type="image/x-icon">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/darkmode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css">
+    
+    <style>
+        .contact-wrapper { display: flex; justify-content: center; align-items: center; min-height: 70vh; padding: 20px 0; }
+        .contact-box { width: 100%; max-width: 600px; background: var(--card-bg); padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); border: 1px solid var(--border-color); }
+        .contact-header { text-align: center; margin-bottom: 30px; }
+        .contact-header h2 { font-size: 2.5rem; background: linear-gradient(45deg, #6c63ff, #f50057); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 10px; }
+        .contact-header p { color: var(--text-color); opacity: 0.7; }
+        
+        /* Eto ang fix sa icon overlap: */
+        .input-with-icon { position: relative; display: flex; align-items: center; }
+        .input-with-icon i { position: absolute; left: 15px; color: var(--primary-color); font-size: 1.1rem; pointer-events: none; }
+        
+        @media (max-width: 768px) { .contact-box { padding: 25px 20px; } .contact-header h2 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html"><img src="../assets/images/logo.png" alt="Logo"> AlgoEdu</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="algorithms.html">Algorithms</a></li>
+                <li><a href="pseudocode.html">Pseudocode</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+                <!-- Tinanggal na ang Logout Button -->
+                <li><button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="contact-wrapper">
+            <div class="contact-box card" data-aos="zoom-in">
+                <div class="contact-header">
+                    <h2>Get In Touch</h2>
+                    <p>Have questions or feedback? We'd love to hear from you.</p>
+                </div>
+
+                <form id="contactForm">
+                    
+                    <div class="contact-form-group">
+                        <label class="contact-label">Full Name</label>
+                        <!-- Wrap in input-with-icon -->
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="name" class="contact-input" placeholder="Enter your name">
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-group">
+                        <label class="contact-label">Email Address</label>
+                        <!-- Wrap in input-with-icon -->
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" class="contact-input" placeholder="Enter your email">
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-group">
+                        <label class="contact-label">Message</label>
+                        <textarea id="message" class="contact-input" rows="5" placeholder="How can we help you?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" style="width:100%; border-radius: 10px; margin-top: 10px;">
+                        SEND MESSAGE <i class="fas fa-paper-plane" style="margin-left:8px;"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4>AlgoEdu</h4><p>Bridging the gap between ideas and code.</p></div>
+            <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="algorithms.html">Algorithms</a></li><li><a href="pseudocode.html">Pseudocode</a></li><li><a href="data-structures.html">Data Structures</a></li></ul></div>
+            <div class="footer-section"><h4>Connect</h4><ul><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 AlgoEdu.</p></div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        AOS.init();
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (name === "" || email === "" || message === "") {
+                iziToast.error({ title: 'Error', message: 'Please fill in all fields.', position: 'topRight' }); return;
+            }
+            
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                iziToast.warning({ title: 'Invalid Email', message: 'Please enter a valid email address.', position: 'topRight' }); return;
+            }
+
+            // Since static na ito, simulation lang na nasend
+            iziToast.success({ title: 'Success!', message: 'Your message has been sent successfully.', position: 'topRight', timeout: 5000 });
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html>

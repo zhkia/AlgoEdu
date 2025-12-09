@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoEdu - Master Computer Science</title>
+    <link rel="icon" href="assets/images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/darkmode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="home-page">
+    
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html"><img src="assets/images/logo.png" alt="Logo"> AlgoEdu</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/algorithms.html">Algorithms</a></li>
+                <li><a href="pages/pseudocode.html">Pseudocode</a></li>
+                <li><a href="pages/data-structures.html">Data Structures</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+                <!-- Tinanggal na ang Logout Button dito -->
+                <li><button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-container">
+        <div class="hero-text" data-aos="fade-right">
+            <h1>Master <span id="typed-output"></span> <br> The Easy Way.</h1>
+            <p>Stop memorizing code. Start understanding logic. AlgoEdu provides interactive visualizations, pseudocode, and real-world examples.</p>
+            <div class="hero-buttons"><a href="pages/algorithms.html" class="hero-btn">Start Learning</a></div>
+        </div>
+        <div class="hero-visual" data-aos="fade-left">
+            <div class="terminal-window">
+                <div class="terminal-header"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                <div class="terminal-body"><span class="code-keyword">function</span> <span class="code-function">masterAlgorithms</span>() {<br>&nbsp;&nbsp;<span class="code-keyword">const</span> success = <span class="code-keyword">true</span>;<br>&nbsp;&nbsp;<span class="code-keyword">if</span> (usingAlgoEdu) {<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"A+ in Data Structures!"</span>);<br>&nbsp;&nbsp;} <span class="code-keyword">else</span> {<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">retry</span>();<br>&nbsp;&nbsp;}<br>}</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFINITE TEAM SCROLL -->
+    <section class="team-marquee-section">
+        <h2 class="marquee-title">Meet Our <span>Team</span></h2>
+        
+        <div class="marquee-container">
+            <div class="marquee-track">
+                <!-- FIRST SET OF MEMBERS -->
+                <!-- Member 1 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/abuan.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Brylle Nickolo Abuan</div>
+                    <div class="team-motto">"Be the change you wish to see in the world."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1AGAwx68us/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@brylleabuan8499?si=0lFsxDj4vIXCKjKJ"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 2 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/ballesca.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Mark Angelo Ballesca</div>
+                    <div class="team-motto">"Embrace the journey."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/17SLrvpZpK/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@ballescamarkangelo?si=1BJkfaXaY9ATxtPP"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 3 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/doctolero.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Briel Josh Doctolero</div>
+                    <div class="team-motto">"The hard is what makes it great."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1MKfZuTqr2/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@doctolerobrieljoshliasus?si=qUWRkT4CVyjA83Yp"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 4 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/illana.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Reiden John Illana</div>
+                    <div class="team-motto">"Give your best, then let it go."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1CZLZjugDK/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@illanareidenjohnj?si=wVtdg51_puA-yshm"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 5 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/juarez.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Hezekiah Eran Juarez</div>
+                    <div class="team-motto">"I have no enemies."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/16SznbNnhB/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@hezekiaheranjuarez8454?si=hmPFFYjGOC5ToDjx"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 6 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/rosario.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Justine Rosario</div>
+                    <div class="team-motto">"The pain is temporary; the lesson is permanent."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1MxpbuTaGV/"><i class="fab fa-facebook"></i></a><a href="http://www.youtube.com/@justinerosario953"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 7 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/samson.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Alexander Raven Samson</div>
+                    <div class="team-motto">"Choose joy."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1FKSe4k3ea/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@raven-official30?si=C9fbakDWHE3K1AOF"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 8 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/solanzo.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Yuri Lei Solanzo</div>
+                    <div class="team-motto">"Choose progress over perfection, always."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1ARo7Yvpwv/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@leisolanzo9126?si=uHobFMP14w1NpghN"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 9 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/soriano.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">John Wyn Soriano</div>
+                    <div class="team-motto">"Find the beauty in the simple things."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/profile.php?id=61565580804606"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@sorianojohnwyn?si=JBJk817iwVfSZkG1"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <!-- Member 10 -->
+                <div class="team-card-mini">
+                    <img src="assets/images/sorio.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Kim Khenette Sorio</div>
+                    <div class="team-motto">"Hello World."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1KAD4hJaDv/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@kimsorio-x5e?si=5rCxMV9JVPleKxUC"><i class="fab fa-youtube"></i></a></div>
+                </div>
+
+                <!-- SECOND SET OF MEMBERS (REPEATED FOR INFINITE SCROLL) -->
+                <div class="team-card-mini">
+                    <img src="assets/images/abuan.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Brylle Nickolo Abuan</div>
+                    <div class="team-motto">"Be the change you wish to see in the world."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1AGAwx68us/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@brylleabuan8499?si=0lFsxDj4vIXCKjKJ"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/ballesca.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Mark Angelo Ballesca</div>
+                    <div class="team-motto">"Embrace the journey."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/17SLrvpZpK/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@ballescamarkangelo?si=1BJkfaXaY9ATxtPP"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/doctolero.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Briel Josh Doctolero</div>
+                    <div class="team-motto">"The hard is what makes it great."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1MKfZuTqr2/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@doctolerobrieljoshliasus?si=qUWRkT4CVyjA83Yp"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/illana.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Reiden John Illana</div>
+                    <div class="team-motto">"Give your best, then let it go."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1CZLZjugDK/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@illanareidenjohnj?si=wVtdg51_puA-yshm"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/juarez.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Hezekiah Eran Juarez</div>
+                    <div class="team-motto">"I have no enemies."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/16SznbNnhB/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@hezekiaheranjuarez8454?si=hmPFFYjGOC5ToDjx"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/rosario.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Justine Rosario</div>
+                    <div class="team-motto">"The pain is temporary; the lesson is permanent."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1MxpbuTaGV/"><i class="fab fa-facebook"></i></a><a href="http://www.youtube.com/@justinerosario953"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/samson.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Alexander Raven Samson</div>
+                    <div class="team-motto">"Choose joy."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1FKSe4k3ea/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@raven-official30?si=C9fbakDWHE3K1AOF"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/solanzo.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Yuri Lei Solanzo</div>
+                    <div class="team-motto">"Choose progress over perfection, always."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1ARo7Yvpwv/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@leisolanzo9126?si=uHobFMP14w1NpghN"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/soriano.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">John Wyn Soriano</div>
+                    <div class="team-motto">"Find the beauty in the simple things."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/profile.php?id=61565580804606"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@sorianojohnwyn?si=JBJk817iwVfSZkG1"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div class="team-card-mini">
+                    <img src="assets/images/sorio.jpg" onerror="this.src='https://via.placeholder.com/150?text=User'" class="team-img" alt="Member">
+                    <div class="team-name">Kim Khenette Sorio</div>
+                    <div class="team-motto">"Hello World."</div>
+                    <div class="team-socials"><a href="https://www.facebook.com/share/1KAD4hJaDv/"><i class="fab fa-facebook"></i></a><a href="https://youtube.com/@kimsorio-x5e?si=5rCxMV9JVPleKxUC"><i class="fab fa-youtube"></i></a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Cards Section -->
+    <section class="bento-section">
+        <h2 class="section-title">Everything You Need to <span>Succeed</span></h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up">
+                <span class="f-badge" style="background: #6c63ff;">Core Library</span>
+                <h3 class="f-title">21+ Essential Algorithms</h3>
+                <p class="f-desc">From Sorting to Graph Theory, access a complete library of optimized algorithms.</p>
+                <a href="pages/algorithms.html" class="f-link">Explore Library > </a>
+                <i class="fas fa-code f-icon-bg"></i>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="f-badge" style="background: #f50057;">Visual Learning</span>
+                <h3 class="f-title">Data Structures</h3>
+                <p class="f-desc">Visualize Arrays, Linked Lists, Trees, and Graphs.</p>
+                <a href="pages/data-structures.html" class="f-link">View Structures > </a>
+                <i class="fas fa-project-diagram f-icon-bg"></i>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200" style="grid-column: span 2;">
+                <span class="f-badge" style="background: #ff9100;">Logic First</span>
+                <h3 class="f-title">Pseudocode Guides</h3>
+                <p class="f-desc">Master the logic before writing a single line of code.</p>
+                <a href="pages/pseudocode.html" class="f-link">Read Logic > </a>
+                <i class="fas fa-brain f-icon-bg"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" data-aos="zoom-in" style="margin-bottom: 5rem;">
+        <div class="cta-box">
+            <h2>Stop Struggling, Start Winning.</h2>
+            <p>AlgoEdu is your secret weapon. Start learning the right way and gain the technical mastery you need to stand out.</p>
+            <a href="pages/algorithms.html" class="cta-btn">Level Up Your Skills</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4>AlgoEdu</h4><p>Bridging the gap between ideas and code.</p></div>
+            <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="pages/algorithms.html">Algorithms</a></li><li><a href="pages/pseudocode.html">Pseudocode</a></li><li><a href="pages/data-structures.html">Data Structures</a></li></ul></div>
+            <div class="footer-section"><h4>Connect</h4><ul><li><a href="pages/contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 AlgoEdu.</p></div>
+    </footer>
+
+    <div id="back-to-top"><i class="fas fa-arrow-up"></i></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>AOS.init({ duration: 800, once: true }); new Typed('#typed-output', { strings: ['Algorithms.', 'Data Structures.', 'Logic.', 'Coding.'], typeSpeed: 60, backSpeed: 40, loop: true });</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithms - AlgoEdu</title>
+    <link rel="icon" href="../assets/images/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/darkmode.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="../index.html"><img src="../assets/images/logo.png" alt="Logo"> AlgoEdu</a></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="algorithms.html" class="active">Algorithms</a></li>
+                <li><a href="pseudocode.html">Pseudocode</a></li>
+                <li><a href="data-structures.html">Data Structures</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <!-- Tinanggal na ang Logout Button -->
+                <li><button id="theme-toggle" class="theme-toggle"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="mobile-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <div class="search-container">
+        <div class="search-icon-box"><i class="fas fa-search"></i></div>
+        <input type="text" id="searchInput" placeholder="Search algorithms...">
+    </div>
+
+    <main class="container">
+        <h1 style="text-align:center; margin-bottom:40px;">Algorithms Library</h1>
+        <div class="grid">
+            
+            <!-- 1. Linear Search -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>1. Linear Search</h3>
+                <span class="badge">O(n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int linearSearch(int arr[], int n, int x) {
+    for(int i=0; i&lt;n; i++)
+        if(arr[i] == x) return i;
+    return -1;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 2. Binary Search -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>2. Binary Search</h3>
+                <span class="badge">O(log n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int binarySearch(int arr[], int l, int r, int x) {
+    while (l &lt;= r) {
+        int m = l + (r - l) / 2;
+        if (arr[m] == x) return m;
+        if (arr[m] &lt; x) l = m + 1;
+        else r = m - 1;
+    }
+    return -1;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 3. Bubble Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>3. Bubble Sort</h3>
+                <span class="badge">O(n²)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void bubbleSort(int arr[], int n) {
+    // Needs &lt;algorithm&gt; for swap
+    for(int i=0; i&lt;n-1; i++)
+      for(int j=0; j&lt;n-i-1; j++)
+        if(arr[j] &gt; arr[j+1]) swap(arr[j], arr[j+1]);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 4. Selection Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>4. Selection Sort</h3>
+                <span class="badge">O(n²)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void selectionSort(int arr[], int n) {
+    // Needs &lt;algorithm&gt; for swap
+    for(int i=0; i&lt;n-1; i++) {
+        int min_idx = i;
+        for(int j=i+1; j&lt;n; j++)
+            if(arr[j] &lt; arr[min_idx]) min_idx = j;
+        swap(arr[min_idx], arr[i]);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 5. Insertion Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>5. Insertion Sort</h3>
+                <span class="badge">O(n²)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void insertionSort(int arr[], int n) {
+    for(int i=1; i&lt;n; i++) {
+        int key = arr[i], j = i-1;
+        while(j&gt;=0 && arr[j]&gt;key) {
+            arr[j+1] = arr[j]; j--;
+        }
+        arr[j+1] = key;
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 6. Merge Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>6. Merge Sort</h3>
+                <span class="badge">O(n log n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void merge(int arr[], int l, int m, int r) {
+    // Full Merge Logic (creating temp arrays L and R)
+}
+
+void mergeSort(int arr[], int l, int r) {
+    if(l&gt;=r) return;
+    int m = l+(r-l)/2;
+    mergeSort(arr, l, m);
+    mergeSort(arr, m+1, r);
+    merge(arr, l, m, r);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 7. Quick Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>7. Quick Sort</h3>
+                <span class="badge">O(n log n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int partition(int arr[], int low, int high) {
+    int pivot = arr[high], i = (low - 1);
+    for (int j = low; j &lt;= high - 1; j++) {
+        if (arr[j] &lt; pivot) {
+            i++; swap(arr[i], arr[j]);
+        }
+    }
+    swap(arr[i + 1], arr[high]);
+    return (i + 1);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 8. Heap Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>8. Heap Sort</h3>
+                <span class="badge">O(n log n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">// Needs &lt;algorithm&gt; for swap
+void heapify(int arr[], int n, int i) {
+    int largest = i, l = 2*i + 1, r = 2*i + 2;
+    if (l &lt; n && arr[l] &gt; arr[largest]) largest = l;
+    if (r &lt; n && arr[r] &gt; arr[largest]) largest = r;
+    if (largest != i) {
+        swap(arr[i], arr[largest]);
+        heapify(arr, n, largest);
+    }
+}
+
+void heapSort(int arr[], int n) { /* Full function structure follows... */ }</code></pre>
+                </div>
+            </div>
+
+            <!-- 9. Counting Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>9. Counting Sort</h3>
+                <span class="badge">O(n+k)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;vector&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+void countSort(vector&lt;int&gt;& arr) {
+    int maxVal = *max_element(arr.begin(), arr.end());
+    int n = arr.size();
+    vector&lt;int&gt; count(maxVal + 1, 0);
+    vector&lt;int&gt; output(n);
+
+    for(int x : arr) count[x]++;
+    for(int i=1; i&lt;=maxVal; i++) count[i] += count[i-1];
+
+    for(int i=n-1; i&gt;=0; i--) {
+        output[count[arr[i]] - 1] = arr[i];
+        count[arr[i]]--;
+    }
+    arr = output;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 10. Radix Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>10. Radix Sort</h3>
+                <span class="badge">O(nk)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">// Needs getMax() and countSort() helper functions.
+void radixSort(int arr[], int n) {
+    int m = getMax(arr, n);
+    for (int exp = 1; m / exp &gt; 0; exp *= 10)
+        countSort(arr, n, exp);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 11. Fibonacci Sequence -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>11. Fibonacci Sequence</h3>
+                <span class="badge">O(2ⁿ)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int fib(int n) {
+    if (n &lt;= 1) return n;
+    return fib(n-1) + fib(n-2);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 12. Factorial Calculation -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>12. Factorial Calculation</h3>
+                <span class="badge">O(n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int factorial(int n) {
+    if (n == 0) return 1;
+    return n * factorial(n - 1);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 13. GCD (Euclidean) -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>13. GCD (Euclidean)</h3>
+                <span class="badge">O(log min(a,b))</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int gcd(int a, int b) {
+    if (b == 0) return a;
+    return gcd(b, a % b);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 14. LCM -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>14. LCM</h3>
+                <span class="badge">O(log min(a,b))</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">int lcm(int a, int b) {
+    // Assuming gcd function is available
+    return (a / gcd(a, b)) * b;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 15. Matrix Multiplication -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>15. Matrix Multiplication</h3>
+                <span class="badge">O(n³)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void multiply(int A[][N], int B[][N], int C[][N]) {
+    // Assuming N is defined
+    for (int i = 0; i &lt; N; i++)
+        for (int j = 0; j &lt; N; j++)
+            for (int k = 0; k &lt; N; k++)
+                C[i][j] += A[i][k] * B[k][j];
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 16. Palindrome Check -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>16. Palindrome Check</h3>
+                <span class="badge">O(n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">#include &lt;string&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+bool isPalindrome(string S) {
+    string P = S;
+    reverse(P.begin(), P.end());
+    return S == P;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 17. String Reversal -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>17. String Reversal</h3>
+                <span class="badge">O(n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void reverseString(string& s) {
+    // Needs &lt;algorithm&gt; for swap
+    int n = s.length();
+    for (int i = 0; i &lt; n / 2; i++)
+        swap(s[i], s[n - i - 1]);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 18. Prime Number Check -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>18. Prime Number Check</h3>
+                <span class="badge">O(√n)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">bool isPrime(int n) {
+    if (n &lt;= 1) return false;
+    for (int i = 2; i * i &lt;= n; i++)
+        if (n % i == 0) return false;
+    return true;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 19. Tower of Hanoi -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>19. Tower of Hanoi</h3>
+                <span class="badge">O(2ⁿ)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">void towerOfHanoi(int n, char from, char to, char aux) {
+    if (n == 0) return;
+    towerOfHanoi(n - 1, from, aux, to);
+    cout &lt;&lt; "Move disk " &lt;&lt; n &lt;&lt; " from " &lt;&lt; from &lt;&lt; " to " &lt;&lt; to &lt;&lt; endl;
+    towerOfHanoi(n - 1, aux, to, from);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 20. Graph DFS & BFS -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>20. Graph DFS & BFS</h3>
+                <span class="badge">O(V+E)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">// DFS (Recursive) - Needs &lt;vector&gt; and visited array
+void DFS(int u, vector&lt;bool&gt;& visited) {
+    visited[u] = true;
+    for(int v : adj[u]) if(!visited[v]) DFS(v);
+}
+
+// BFS (Iterative) - Needs &lt;queue&gt;
+void BFS(int start) {
+    queue&lt;int&gt; q; q.push(start);
+    // ... full logic follows
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- 21. Topological Sort -->
+            <div class="card search-item" data-aos="fade-up">
+                <h3>21. Topological Sort</h3>
+                <span class="badge">O(V+E)</span>
+                <div class="code-container">
+                    <button class="copy-btn">Copy</button>
+                    <pre><code class="language-cpp">// Needs &lt;stack&gt;, &lt;vector&gt;, and visited array
+void topoSort(int v, stack&lt;int&gt; &st, vector&lt;bool&gt; &visited) {
+    visited[v] = true;
+    for(int u : adj[v]) {
+        if(!visited[u]) topoSort(u, st, visited);
+    }
+    st.push(v);
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section"><h4>AlgoEdu</h4><p>Bridging the gap between ideas and code.</p></div>
+            <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="algorithms.html">Algorithms</a></li><li><a href="pseudocode.html">Pseudocode</a></li><li><a href="data-structures.html">Data Structures</a></li></ul></div>
+            <div class="footer-section"><h4>Connect</h4><ul><li><a href="contact.html">Contact Us</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2025 AlgoEdu.</p></div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>
